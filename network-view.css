@@ -1,0 +1,205 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #101827; color: #f0e6e1; font: 15px/1.45 "Helvetica Neue", Arial, sans-serif }
+button, input, textarea { font: inherit; color: inherit }
+a { color: inherit; text-underline-offset: .28em }
+:focus-visible { outline: 2px solid #ffdbbe; outline-offset: 3px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%) }
+.mixed-view { position: relative; height: 100vh; height: 100svh }
+.wall-header { position: absolute; z-index: 8; inset: 0 0 auto; height: 9.7%; min-height: 58px; display: grid; grid-template-columns: 1fr 37% 1fr; align-items: center; column-gap: 16px; padding: 0 4.5%; pointer-events: none }
+.title, .name, h2 { font-family: Didot, "Bodoni 72", "Times New Roman", serif; font-weight: 400 }
+.wall-brand { display: grid; justify-items: start; line-height: 1.1 }
+.wall-wordmark { display: inline-flex; align-items: center; min-height: 24px; padding-right: 4px; pointer-events: auto; font: italic 16px/1 Georgia, serif; color: #eee1dc; text-decoration: none }
+.wall-wordmark:hover, .wall-wordmark:focus-visible { text-decoration: underline }
+.title { margin: 0; font-size: clamp(24px,2.04vw,36px); letter-spacing: .096em; color: #eee1dc }
+.wall-header form { pointer-events: auto; min-width: 0; width: 100%; height: clamp(38px,4.95vh,48px); display: flex; align-items: center; border: 1px solid #ccbaba9e; border-radius: 40px; background: #10192a68; padding: 0 3px 0 1.55vw }
+.wall-header form:focus-within { border-color: #f3d3be }
+.wall-header input { width: 0; min-width: 0; flex: 1; background: none; border: 0; outline: none; font-style: italic; font-size: clamp(13px,1.05vw,18px) }
+.wall-header input::placeholder { color: #dccfd2 }
+.wall-header button { border: 0; background: none; cursor: pointer }
+.wall-header nav { pointer-events: auto; justify-self: end; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0 16px; font-size: .85rem }
+.wall-header nav a { white-space: nowrap; text-decoration: none; padding: 8px 0; text-shadow: 0 1px 5px #101827 }
+.wall-header nav a:hover { text-decoration: underline }
+.wall-header nav .join-network { align-self: center; padding: 6px 12px; border-radius: 2em; background: #eee1dc; color: #101827; font-weight: 600; text-shadow: none }
+#window { height: 100%; width: 100%; overflow: clip; position: relative; isolation: isolate; background: radial-gradient(ellipse at 61% 62%,#45516a 0%,transparent 49%),linear-gradient(105deg,#1d293b,#121b2b 40%,#242b3f 80%,#111822); touch-action: pan-y pinch-zoom; cursor: grab }
+#window.dragging { cursor: grabbing }
+.reflections,.lamp,.glass,.sill { position: absolute; pointer-events: none }
+.reflections { inset: 0 -1.4%; background: url(blue-hour/assets/room.jpg) center / 100% 100%; opacity: .96; transform: translateX(var(--light-shift,0px)) }
+.lamp { top: 0; right: 0; width: 15%; height: 16%; background: url(blue-hour/assets/lamp.jpg) right top / 100% 94% no-repeat; mask-image: radial-gradient(ellipse at 83% 43%,black 10%,#000e 42%,transparent 74%) }
+#wall { position: absolute; inset: 0; z-index: 1; pointer-events: none }
+.camera-screen { position: absolute; top: 0; left: 0; padding: 0; border: 0; margin: 0; container-type: inline-size; transform-origin: 0 0; overflow: hidden; backface-visibility: hidden; color: #f3e6df; text-align: left; pointer-events: auto; cursor: pointer }
+.camera-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none }
+.info { position: absolute; inset: auto 0 0; display: none; flex-direction: column }
+.active .info,.missing-portrait .info { display: flex }
+.creator:not(.active):is(:hover,:focus-visible,.missing-portrait) .info { display: flex; padding: 14% 6% 6%; background: linear-gradient(transparent,#101827dc); font-size: max(12px,7cqw) }
+.creator:not(.active) .role { display: none }
+.dismiss { display: none; position: absolute; top: 3%; right: 4%; border-radius: 50%; width: max(26px,9%); aspect-ratio: 1; align-items: center; justify-content: center; font-size: max(17px,5cqw) }
+.active .dismiss { display: flex }
+.glass { z-index: 2; transform: translateX(var(--glass-shift,0px)); mix-blend-mode: screen }
+.sill { bottom: 0; left: 0; width: 100%; height: 3.7%; z-index: 3; background: url(blue-hour/assets/sill.jpg) center / 100% 100%; mask-image: linear-gradient(transparent,#000d 54%,black) }
+.camera-label,.signal-message { position: absolute; z-index: 2 }
+.signal-message { top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap }
+.idle-screen { background: radial-gradient(ellipse at 40% 38%, #3434cd, #2428b5 60%, #1b2392) }
+.idle-screen:is(:hover,:focus-visible) .signal-message::after { content: "Screen enquiry"; display: block; margin-top: .55em; font-size: .75em }
+#rental {
+  width: min(340px, 88vw); max-height: 90dvh; overflow: auto;
+  color: #f1e7df; border: 0; padding: 28px;
+  background: linear-gradient(150deg,#253353,#141c31 72%);
+  box-shadow: 0 18px 65px #040915aa;
+}
+#rental::backdrop { background: #0a142653 }
+.rental-channel { color: #c4d2ff; font: 11px monospace; letter-spacing: .12em }
+#rental h2 { margin: 17px 0 8px; font: 32px/1.05 Georgia,serif }
+#rental p { margin: 0 0 23px; line-height: 1.45; color: #c1c6d5 }
+#rental label { display: block; margin-bottom: 7px }
+#rental input, #rental textarea {
+  display: block; width: 100%; padding: 10px; margin-bottom: 15px;
+  border: 1px solid #75809a; border-radius: 3px; color: #f8ede1; background: #1c2639; font: inherit;
+}
+#rental textarea { resize: vertical }
+#rental :is(input,textarea):focus-visible { outline: 2px solid #ded4c7; outline-offset: 1px }
+#enquiry-status { color: #c1c6d5 }
+.rental-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px }
+.rental-actions button { padding: 9px; cursor: pointer; border: 0; background: transparent }
+.rental-actions button[type=submit] { background: #e1d9d1; color: #192039 }
+
+
+/* The portraits share the same window. Depth affects the light on the print,
+   while the reflected street sits on a single surface above all the prints. */
+.mixed-view #window { --focus-progress: 0 }
+.mixed-view #window:has(.camera-screen.active) { --focus-progress: 1 }
+.mixed-view .glass {
+  inset: -2% -9%;
+  opacity: calc(.8 - .27 * var(--focus-progress));
+  background:
+    radial-gradient(ellipse 9% 34% at 88% 14%, #f9bc8c32, transparent 76%),
+    linear-gradient(94deg, transparent 8%, #a4b6ea20 10%, transparent 11.3%,
+      transparent 29.5%, #a4b7dc16 32%, transparent 35%,
+      transparent 59%, #b0bde91c 61.5%, transparent 63.4%,
+      transparent 82%, #f5c2b316 83.4%, transparent 85%);
+}
+.mixed-view .glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(blue-hour/assets/room.jpg) center / 105% 110%;
+  opacity: .23;
+  mask-image: linear-gradient(101deg, transparent 4%, black 13%, transparent 24%,
+    #0009 39%, transparent 50%, #000c 74%, transparent 80%, black 91%);
+}
+.mixed-view .camera-screen {
+  --distance: clamp(0, calc(1.1 - var(--screen-depth, .64)), 1);
+  background-color: #242c43;
+  box-shadow: 0 5px 18px #060c1a2b;
+}
+.mixed-view .camera-screen::after {
+  box-shadow: none;
+  background:
+    linear-gradient(166deg, #171e365c, transparent 18%),
+    linear-gradient(115deg, #b7a7cc15, transparent 42%, #7083ae0e 76%, #f5bf9715);
+}
+.mixed-view .camera-screen.creator:not(.active) .photo {
+  filter: saturate(calc(.85 - .24 * var(--distance)))
+    contrast(calc(1.04 - .12 * var(--distance)))
+    brightness(calc(1.02 - .13 * var(--distance) - .10 * var(--focus-progress)));
+  opacity: calc(.98 - .13 * var(--distance));
+}
+.mixed-view .camera-screen.creator::before {
+  background: linear-gradient(130deg,#384362,#252e48 60%,#554757);
+  opacity: 1;
+  filter: none;
+}
+.mixed-view .camera-label {
+  left: 6%; top: 6%;
+  padding: 0;
+  font: 400 clamp(8px, 3.1cqw, 12px)/1.1 ui-monospace, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .11em;
+  color: #f3ece4;
+  opacity: calc(.91 - .27 * var(--distance));
+  background: transparent;
+  text-shadow: 0 1px 4px #070c1a, 0 0 8px #13182c;
+}
+.mixed-view .idle-screen .camera-label,
+.mixed-view .active .camera-label,
+.mixed-view .camera-screen:is(:hover,:focus-visible) .camera-label { opacity: 1 }
+.mixed-view .idle-screen::after {
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #15244220 3px 4px);
+}
+.mixed-view .signal-message {
+  outline: none;
+  padding: 0;
+  color: #e4e3e9d9;
+  text-shadow: none;
+  font: 400 clamp(10px, 4.7cqw, 16px)/1.2 ui-monospace, Menlo, monospace;
+  letter-spacing: .045em;
+  text-align: center;
+}
+.mixed-view .camera-screen.creator.active {
+  box-shadow: 0 12px 42px #090f265e;
+}
+.mixed-view .creator.active .photo {
+  height: 100%;
+  mask-image: none;
+  filter: saturate(.9) contrast(1.035) brightness(1.04);
+}
+.mixed-view .creator.active .info {
+  z-index: 1;
+  padding: 25% 7% 7%;
+  background: linear-gradient(0deg, #0c1425ed, #151d33a8 44%, transparent);
+}
+.mixed-view .active .name {
+  color: #fff2e6;
+  font-size: clamp(24px, 9cqw, 48px);
+  line-height: 1.04;
+  text-shadow: 0 1px 6px #10172744;
+}
+.mixed-view .active .role {
+  margin: .42em 0 0;
+  font-size: clamp(12px, 3.55cqw, 17px);
+  line-height: 1.35;
+  color: #eee6e4;
+}
+.mixed-view .active .dismiss {
+  z-index: 2;
+  color: #fff6ed;
+  background: #141c2d99;
+}
+
+
+.audience-submit {
+  flex: 0 0 40px; align-self: stretch; display: grid; place-items: center;
+  margin: 0; padding: 0; border-radius: 999px; color: #ded8df;
+}
+.audience-submit span {
+  position: relative; width: 16px; height: 1.5px; background: currentColor;
+}
+.audience-submit span::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 6px;
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.audience-submit:hover { color: #fff8f1; background: #e8e3ef0e }
+.audience-submit:focus-visible { outline: 1px solid #e4d8d3; outline-offset: -3px }
+
+#directory { max-width: 1200px; margin: auto; padding: clamp(28px,5vw,72px) 5% }
+.directory-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px }
+.directory-heading a { font-size: .86rem }
+h2 { margin: 0; font-size: clamp(26px,4vw,48px) }
+#results-status { color: #c1c8d7 }
+#profile-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); column-gap: 28px }
+#profile-list button { width: 100%; padding: 14px 2px; text-align: left; border: 0; border-top: 1px solid #526078; background: none; cursor: pointer }
+#profile-list small { display: block; color: #c1c8d7 }
+#legacy-profile { max-width: min(420px,90vw); border: 0; padding: 24px; color: inherit; background: #212c43 }
+#legacy-profile button { display: block; margin-top: 18px; padding: 7px 14px; background: #e1d9d1; color: #192039; border: 0; cursor: pointer }
+@media(max-width:1000px) {
+  .wall-header { display: grid; height: auto; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 9px 4%; background: linear-gradient(#111a2cd9,transparent) }
+  .title { font-size: 22px }
+  .wall-header nav { grid-column: 2; grid-row: 1; font-size: 12px; gap: 0 12px }
+  .wall-header form { grid-row: 2; grid-column: 1 / -1; position: static; width: 100%; padding-left: 14px }
+  .wall-header input { font-size: 16px }
+  .wall-header nav a { padding: 3px 0 }
+}
+@media(prefers-reduced-motion:reduce) { .mixed-view * { scroll-behavior: auto; transition-duration: 0s } }
+
+.wall-preview { font-size: 10px; line-height: 1.4; color: #c1c8d7 }

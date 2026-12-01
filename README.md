@@ -22,6 +22,7 @@ Useful routes:
 
 - `/`: landing page and brand introduction.
 - `/workspace.html`: local brand workspace.
+- `/network.html`: Blue Hour creator-wall preview, fictional profiles, searchable directory, and tab-local enquiry drafts.
 - `/components.html` and `/foundations.html`: working component specimens, semantic tokens, and atomic contracts.
 - `/wallet.html`: embedded Castalia local-custody candidate.
 - `/workspace-demo.html` and `/service-demo.html`: explicitly marked disposable demonstrations.

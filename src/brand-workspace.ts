@@ -54,7 +54,7 @@ function renderDashboard(){
  const environment=document.querySelector<HTMLDetailsElement>('.workspace-environment');if(environment)environmentOpen=environment.open;
  const more=document.querySelector<HTMLDetailsElement>('.foundation-more');if(more)foundationMoreOpen=more.open;
  get<HTMLAnchorElement>('.workspace-home').href=url.pathname+url.search;
- get<HTMLElement>('#workspace-content').innerHTML=workspaceDashboard(state,draftId,selectedFolder,assetQuery,libraryOpen);
+ get<HTMLElement>('#workspace-content').innerHTML=workspaceDashboard(state,draftId,selectedFolder,assetQuery,libraryOpen,demoMode);
  get<HTMLDetailsElement>('.foundation-more').open=foundationMoreOpen;
  get<HTMLDetailsElement>('.workspace-environment').open=environmentOpen;
  void showServiceRequests(get<HTMLElement>('[data-service-request-list]'),draftId,demoMode);

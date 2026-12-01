@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101727">
+  <title>Anima — The network</title>
+  <script>
+    if (location.hash === '#introduction') {
+      location.replace('index.html' + location.search + '#introduction');
+    }
+  </script>
+  <link rel="icon" href="water/anima-favicon.svg">
+  <link rel="preload" as="image" href="blue-hour/assets/room.jpg">
+  <link rel="stylesheet" href="network-view.css">
+</head>
+<body>
+  <main>
+    <section class="mixed-view" aria-labelledby="wall-title">
+      <header class="wall-header">
+        <div class="wall-brand">
+          <h1 id="wall-title" class="title">The network</h1>
+          <small class="wall-preview">Preview · Fictional creators</small>
+          <a class="wall-wordmark" href="index.html?water-view=pond#water" aria-label="Anima home">Anima</a>
+        </div>
+        <form role="search">
+          <input type="search" id="profile-search" placeholder="Search creators or disciplines…" aria-label="Search creators or disciplines" aria-controls="profile-list" autocomplete="off">
+          <button class="audience-submit" type="submit" aria-label="Show matching creators"><span aria-hidden="true"></span></button>
+        </form>
+        <nav aria-label="Network navigation">
+          <a href="#directory" class="directory-link">Directory ↓</a>
+          <a href="workspace.html" id="workspace-link">Workspace ↗</a>
+          <a class="join-network" href="index.html#introduction">Join the network</a>
+        </nav>
+      </header>
+      <div id="window" role="region" aria-label="Creator wall. Drag horizontally or use left and right arrow keys to browse.">
+        <div class="reflections" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div>
+        <div id="wall"></div>
+        <div class="glass" aria-hidden="true"></div><div class="sill" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section id="directory" aria-labelledby="directory-title">
+      <div class="directory-heading"><div><h2 id="directory-title" tabindex="-1">Creator directory</h2>
+        <p id="results-status" role="status"></p></div><a href="#wall-title" id="return-search">Back to search ↑</a></div>
+      <p id="no-results" hidden>No matching example profiles. Try another name or discipline.</p>
+      <ul id="profile-list"></ul>
+    </section>
+    <span class="sr-only" id="status" role="status"></span>
+    <dialog id="rental" aria-labelledby="rental-title">
+      <form id="rental-form">
+        <span class="rental-channel"></span>
+        <h2 id="rental-title">Screen enquiry</h2>
+        <label for="enquiry-email">Email</label>
+        <input type="email" id="enquiry-email" name="email" autocomplete="email" required>
+        <label for="enquiry-message">Message</label>
+        <textarea id="enquiry-message" name="message" rows="4" required></textarea>
+        <small id="enquiry-status" role="status">Staging preview · Saved in this tab only.</small>
+        <div class="rental-actions">
+          <button type="button" id="cancel-rental">Back</button>
+          <button type="submit">Save in this tab</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="legacy-profile" aria-labelledby="legacy-name"><h2 id="legacy-name"></h2><p class="detail"></p><p class="bio"></p><p class="tags"></p><small>Example profile from the previous directory.</small><button type="button">Back to wall</button></dialog>
+  </main>
+  <script type="module" src="network-view.js"></script>
+</body>
+</html>
