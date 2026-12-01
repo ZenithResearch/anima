@@ -32,3 +32,7 @@ Keep those notices with redistributed font files. Font names, copyright statemen
 ## Build tools
 
 TypeScript is a pinned development dependency installed through npm. Its upstream license and dependency metadata accompany the installed package; `node_modules/` is not committed. Rust/Cargo dependencies are resolved by the checked-in lockfile. Review transitive terms when changing dependencies or distributing compiled artifacts.
+
+## Network preview media
+
+`blue-hour/assets/` contains the supplied Blue Hour prototype portraits and room details, retained for the requested Network source integration. Profile metadata is fictional. No additional media license or public creator endorsement is asserted; see `docs/network-preview.md` for the public-release gates.

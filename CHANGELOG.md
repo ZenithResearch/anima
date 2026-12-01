@@ -11,6 +11,8 @@
 
 ## Unreleased
 
+- Integrate the Blue Hour Network preview, 31 fixed channels, searchable fictional creator directory, and tab-local screen enquiries. Add landing/workspace entry points with draft and walkthrough return context.
+
 - Extract the Anima production client into a standalone native web repository.
 - Preserve the accepted pond, aquatic rendering, typography, action shapes, component specimens, workspace, shared brand questions, references, and local data compatibility.
 - Add a repository-local build, tests, static development server, and Rust/WASM build.
