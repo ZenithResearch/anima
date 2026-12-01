@@ -102,4 +102,3 @@ export const legacyProfiles = [
 {id:'noah-reyes',name:'Noah Reyes',role:'Filmmaker',city:'Mexico City',type:'creator',bio:'Making films with warmth, texture and a curiosity for the people on the other side of the lens.',tags:['Film','Documentary','Culture']},
 {id:'sasha-vale',name:'Sasha Vale',role:'Stylist & art director',city:'Copenhagen',type:'creative',bio:'A visual collaborator with a love of expressive objects, unexpected colour and stories with a point of view.',tags:['Styling','Art direction','Fashion']},
 {id:'inez-laurent',name:'Inez Laurent',role:'Voice & on-camera talent',city:'Paris',type:'talent',bio:'A voice and presence for stories that feel personal, playful and a little bit unexpected.',tags:['Voice','On camera','Storytelling']}];
-
